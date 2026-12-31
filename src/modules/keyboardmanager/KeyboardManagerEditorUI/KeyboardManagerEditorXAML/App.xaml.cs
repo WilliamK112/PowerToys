@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
-using System.Threading.Tasks;
 using KeyboardManagerEditorUI.Helpers;
 using KeyboardManagerEditorUI.Settings;
 using ManagedCommon;
@@ -42,10 +41,8 @@ namespace KeyboardManagerEditorUI
         {
             this.InitializeComponent();
 
-            Task.Run(() =>
-            {
-                Logger.InitializeLogger("\\Keyboard Manager\\WinUI3Editor\\Logs");
-            });
+            // SettingsManager can log during its static initialization.
+            Logger.InitializeLogger("\\Keyboard Manager\\WinUI3Editor\\Logs");
 
             UnhandledException += App_UnhandledException;
 
